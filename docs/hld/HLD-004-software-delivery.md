@@ -25,11 +25,11 @@ Preserve the identity of a software artifact from build through production while
 
 ## 3. Core flows
 
-**Build:** source revision → controlled build → published artifact digest → release record with evidence references. A release record is a claim until the associated artifact and attestations are independently verified.
+**Build:** source revision â†’ controlled build â†’ published artifact digest â†’ release record with evidence references. A release record is a claim until the associated artifact and attestations are independently verified.
 
-**Promotion:** applicant supplies release record, target environment and configuration revision → static contract validation → offline advisory assessment → independent evidence validation and production authorization (not implemented) → permitted desired-state update (not implemented).
+**Promotion:** applicant supplies release record, target environment and configuration revision â†’ static contract validation â†’ offline advisory assessment â†’ independent evidence validation and production authorization (not implemented) â†’ permitted desired-state update (not implemented).
 
-**Deployment:** trusted controller reconciles permitted desired-state revision → platform observes artifact identity and readiness → stores deployment outcome. Reconciliation success and application readiness are separate checks.
+**Deployment:** trusted controller reconciles permitted desired-state revision â†’ platform observes artifact identity and readiness â†’ stores deployment outcome. Reconciliation success and application readiness are separate checks.
 
 **Rollback:** submit a new promotion/deployment request targeting a prior artifact and compatible configuration. Re-evaluate current policy and authorization. Historical release records are not edited.
 
@@ -37,12 +37,12 @@ See the [editable Graphviz source](../assets/diagrams/src/06-release-promotion.d
 
 ## 4. Contracts
 
-| Contract | File | Producer → consumer |
+| Contract | File | Producer â†’ consumer |
 |---|---|---|
-| ReleaseRecord | `contracts/delivery/release.schema.json` | Build/release registry → evaluator |
-| PromotionRequest | `contracts/delivery/promotion-request.schema.json` | Requester → evaluator |
-| PromotionDecision | `contracts/delivery/decision.schema.json` | Offline evaluator → reviewer |
-| A03 declaration | `contracts/onboarding/schema.json` | Application owner → platform |
+| ReleaseRecord | `contracts/delivery/release.schema.json` | Build/release registry â†’ evaluator |
+| PromotionRequest | `contracts/delivery/promotion-request.schema.json` | Requester â†’ evaluator |
+| PromotionDecision | `contracts/delivery/decision.schema.json` | Offline evaluator â†’ reviewer |
+| A03 declaration | `contracts/onboarding/schema.json` | Application owner â†’ platform |
 
 The offline evaluator also binds a promotion request to the exact A03 declaration using the **existing A04 demonstration JSON digest algorithm**. This is not a standardized cross-language signing or authorization format. Any production protocol must define canonical serialization and a verified trust chain.
 

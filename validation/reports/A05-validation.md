@@ -15,7 +15,7 @@
 | UTC execution date | Pending |
 | Python version | Pending |
 | A05 contract tests | Pending |
-| A02–A05 repository regression | Pending |
+| A02â€“A05 repository regression | Pending |
 | A03/A04 contract regression | Pending |
 | Graphviz rendering | Pending |
 | Committed patch whitespace check | Pending |

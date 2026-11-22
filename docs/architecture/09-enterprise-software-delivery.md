@@ -94,14 +94,14 @@ These are distinct problems requiring separate architectural controls.
 The enterprise needs a verifiable chain:
 
 Source Revision
-→ Build Execution
-→ Artifact Identity
-→ Validation Evidence
-→ Release Eligibility
-→ Environment Authorization
-→ Desired-State Change
-→ Runtime Reconciliation
-→ Deployment Verification
+â†’ Build Execution
+â†’ Artifact Identity
+â†’ Validation Evidence
+â†’ Release Eligibility
+â†’ Environment Authorization
+â†’ Desired-State Change
+â†’ Runtime Reconciliation
+â†’ Deployment Verification
 
 Each transition must have an explicit responsibility and evidence boundary.
 
@@ -662,11 +662,11 @@ A release becoming eligible for production does not mean production deployment h
 The preferred delivery model is:
 
 Build artifact A
-→ Validate artifact A
-→ Deploy artifact A to staging
-→ Verify artifact A
-→ Authorize artifact A for production
-→ Deploy artifact A to production
+â†’ Validate artifact A
+â†’ Deploy artifact A to staging
+â†’ Verify artifact A
+â†’ Authorize artifact A for production
+â†’ Deploy artifact A to production
 
 The application artifact is not rebuilt during promotion.
 
