@@ -1,0 +1,41 @@
+{
+  "apiVersion": "platform.example.org/runtime/v1",
+  "kind": "RuntimeWorkload",
+  "workloadId": "orders-api-production",
+  "applicationId": "orders-api",
+  "teamId": "commerce-platform",
+  "environment": "production",
+  "onboardingRevision": 1,
+  "onboardingSha256": "04432adedf04b017ce33a7a83416cdbd88d35beb003f4d829c72041a52b658f5",
+  "releaseId": "orders-api-2026-11-20",
+  "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configurationRevision": "cccccccccccccccccccccccccccccccccccccccc",
+  "policyVersion": "a06-demo-v1",
+  "replicas": 2,
+  "resources": {
+    "cpuRequestMilli": 250,
+    "cpuLimitMilli": 1000,
+    "memoryRequestKi": 262144,
+    "memoryLimitKi": 1048576
+  },
+  "identity": {
+    "workloadIdentity": "orders-api-production"
+  },
+  "placement": {
+    "isolationClass": "shared-standard"
+  },
+  "security": {
+    "privileged": false,
+    "runAsNonRoot": true,
+    "allowPrivilegeEscalation": false,
+    "hostNetwork": false,
+    "hostPID": false,
+    "hostIPC": false,
+    "hostFilesystemAccess": false,
+    "readOnlyRootFilesystem": true
+  },
+  "health": {
+    "readinessConfigured": true,
+    "readinessPath": "/health/ready"
+  }
+}

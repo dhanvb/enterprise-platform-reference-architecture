@@ -1,0 +1,20 @@
+{
+  "apiVersion": "platform.example.org/runtime/v1",
+  "applicationId": "orders-api",
+  "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configurationRevision": "cccccccccccccccccccccccccccccccccccccccc",
+  "environment": "production",
+  "evaluationKind": "advisory",
+  "kind": "RuntimeDecision",
+  "onboardingSha256": "04432adedf04b017ce33a7a83416cdbd88d35beb003f4d829c72041a52b658f5",
+  "outcome": "denied",
+  "policySha256": "86dfd69beaaceb25855aeeefdec793211f83dd2a537b639f7341a750cf0fd84e",
+  "policyVersion": "a06-demo-v1",
+  "promotionSha256": "ccd8a1159e0a62d30a63f2453e2934b1cc4c89f91896d36610ad7f5a0de0d98d",
+  "reasons": [
+    "PRIVILEGED_EXECUTION_FORBIDDEN"
+  ],
+  "releaseId": "orders-api-2026-11-20",
+  "workloadId": "orders-api-production",
+  "workloadSha256": "e5e906b2eb271b7945dd48fe10615f135d512731ea8c34145f26538fd6b14d46"
+}

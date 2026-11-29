@@ -1,0 +1,14 @@
+{
+  "apiVersion": "platform.example.org/runtime/v1",
+  "kind": "RuntimePolicy",
+  "policyVersion": "a06-demo-v1",
+  "environment": "production",
+  "allowedIsolationClasses": [
+    "shared-standard",
+    "dedicated-pool"
+  ],
+  "maximumReplicas": 10,
+  "requireNonRoot": true,
+  "requireReadOnlyRootFilesystem": true,
+  "requireReadiness": true
+}

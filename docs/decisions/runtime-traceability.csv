@@ -1,0 +1,17 @@
+requirement_id,verification_method,evidence_path,evidence_status
+A06-R01,Application identity and environment binding tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R02,Artifact and configuration binding tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R03,Advisory boundary design and decision schema,docs/adr/ADR-010-runtime-admission.md,Design
+A06-R04,Replica and resource boundary tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R05,Privileged and root execution negative tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R06,Host access restriction negative tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R07,Workload identity naming tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R08,Isolation class tests and future placement verification,docs/hld/HLD-005-runtime-platform.md,Pending implementation
+A06-R09,Desired and observed state separation design,docs/adr/ADR-011-placement-and-reconciliation.md,Design
+A06-R10,Runtime drift reconciliation tests,docs/hld/HLD-005-runtime-platform.md,Pending runtime
+A06-R11,Observed artifact placement and health verification,docs/hld/HLD-005-runtime-platform.md,Pending runtime
+A06-R12,Malformed input and policy mismatch tests,contracts/runtime/test_runtime.py,Pending static verification
+A06-R13,Audit attribution and retention integration tests,docs/hld/HLD-005-runtime-platform.md,Pending integration
+A06-R14,Authenticated exception authorization tests,docs/adr/ADR-010-runtime-admission.md,Pending integration
+A06-R15,Commit-time resource and policy revalidation,docs/hld/HLD-005-runtime-platform.md,Pending integration
+A06-R16,Network and storage isolation tests,docs/architecture/10-runtime-workload-governance.md,Pending runtime

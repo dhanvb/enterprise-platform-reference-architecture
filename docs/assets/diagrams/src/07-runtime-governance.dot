@@ -1,0 +1,187 @@
+digraph RuntimeGovernance {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        fontname="Arial",
+        fontsize=20,
+        labelloc="t",
+        label="Enterprise Runtime Workload Governance"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Arial",
+        fontsize=11,
+        color="#475569",
+        fillcolor="#F1F5F9",
+        margin="0.15,0.10"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        color="#64748B"
+    ];
+
+    subgraph cluster_upstream {
+        label="Upstream Architecture Contracts";
+        color="#94A3B8";
+        style="rounded,dashed";
+
+        onboarding [label="A03\nApplication Declaration"];
+        capacity [label="A04\nCapacity Assessment"];
+        release [label="A05\nRelease Governance"];
+
+        {rank=same; onboarding; capacity; release;}
+    }
+
+    authority [
+        label="Deployment Authority\nAuthentication and Authorization",
+        fillcolor="#DBEAFE"
+    ];
+
+    commitment [
+        label="Capacity Authority\nCommitted Allocation",
+        fillcolor="#DBEAFE"
+    ];
+
+    policy [
+        label="Trusted Runtime Policy Registry",
+        fillcolor="#FEF3C7"
+    ];
+
+    admission [
+        label="Runtime Admission\nIndependent Policy Enforcement",
+        fillcolor="#DBEAFE"
+    ];
+
+    decision [
+        shape=diamond,
+        label="Authorized and\nCompliant?",
+        fillcolor="#FEF3C7"
+    ];
+
+    denied [
+        label="Reject Request",
+        fillcolor="#FEE2E2",
+        color="#DC2626"
+    ];
+
+    desired [
+        label="Authorized Desired State",
+        fillcolor="#DBEAFE"
+    ];
+
+    placement [
+        label="Placement Engine\nIsolation and Scheduling Constraints",
+        fillcolor="#DBEAFE"
+    ];
+
+    pending [
+        label="Pending Placement\nAlert if Required",
+        fillcolor="#FEF3C7"
+    ];
+
+    subgraph cluster_runtime {
+        label="Runtime Infrastructure";
+        color="#94A3B8";
+        style="rounded,dashed";
+
+        shared [
+            label="Shared Standard",
+            fillcolor="#DCFCE7"
+        ];
+
+        dedicated [
+            label="Dedicated Pool",
+            fillcolor="#DCFCE7"
+        ];
+
+        isolated [
+            label="Dedicated Environment",
+            fillcolor="#DCFCE7"
+        ];
+
+        {rank=same; shared; dedicated; isolated;}
+    }
+
+    observed [
+        label="Observed Runtime State"
+    ];
+
+    verifier [
+        label="Runtime Verification\nArtifact, Placement and Health",
+        fillcolor="#DBEAFE"
+    ];
+
+    reconciler [
+        label="Reconciliation Engine\nDrift Detection and Correction"
+    ];
+
+    audit [
+        label="Audit and Operational Evidence",
+        fillcolor="#E2E8F0"
+    ];
+
+    onboarding -> authority;
+    release -> authority;
+    capacity -> commitment;
+
+    authority -> desired;
+    desired -> admission;
+    commitment -> admission;
+    policy -> admission;
+
+    admission -> decision;
+
+    decision -> denied [
+        label="No",
+        color="#DC2626"
+    ];
+
+    decision -> placement [
+        label="Yes",
+        color="#16A34A"
+    ];
+
+    placement -> pending [
+        label="No eligible infrastructure"
+    ];
+
+    placement -> shared;
+    placement -> dedicated;
+    placement -> isolated;
+
+    shared -> observed;
+    dedicated -> observed;
+    isolated -> observed;
+
+    observed -> verifier;
+    observed -> reconciler;
+    desired -> reconciler [style=dashed];
+
+    reconciler -> admission [
+        label="Governed correction",
+        style=dashed,
+        constraint=false
+    ];
+
+    denied -> audit;
+    pending -> audit;
+    admission -> audit [style=dashed];
+    verifier -> audit;
+    reconciler -> audit;
+
+    advisory [
+        label="A06 Offline Demonstrator\nAdvisory Evaluation Only",
+        shape=note,
+        fillcolor="#FEF3C7"
+    ];
+
+    advisory -> admission [
+        style=dashed,
+        label="Models selected rules",
+        arrowhead=none
+    ];
+}

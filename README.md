@@ -315,3 +315,76 @@ A05 implements selected offline contract and policy consistency checks.
 It does not implement authenticated production approval, trusted software provenance verification, actual deployment reconciliation or runtime readiness verification.
 
 A release assessed as eligible is not automatically authorized for production deployment.
+
+---
+
+## A06: Runtime Workload Governance and Orchestration
+
+A06 defines an independent runtime governance boundary
+between application onboarding, resource assessment,
+software release governance and actual workload execution.
+
+The design separates runtime policy eligibility,
+authenticated deployment authorization, capacity
+commitment, workload placement, reconciliation and
+observed runtime verification.
+
+### Architecture Documentation
+
+1. [ARC-010: Runtime Workload Governance](docs/architecture/10-runtime-workload-governance.md)
+2. [HLD-005: Governed Runtime Platform](docs/hld/HLD-005-runtime-platform.md)
+3. [ADR-010: Independent Runtime Admission](docs/adr/ADR-010-runtime-admission.md)
+4. [ADR-011: Placement and Reconciliation](docs/adr/ADR-011-placement-and-reconciliation.md)
+
+### Logical Architecture
+
+![Runtime Workload Governance](docs/assets/diagrams/svg/07-runtime-governance.svg)
+
+[Editable Graphviz source](docs/assets/diagrams/src/07-runtime-governance.dot)
+
+### Runtime Contracts
+
+- [Contract Documentation](contracts/runtime/README.md)
+- [Workload Schema](contracts/runtime/workload.schema.json)
+- [Runtime Policy Schema](contracts/runtime/policy.schema.json)
+- [Decision Schema](contracts/runtime/decision.schema.json)
+- [Reference Evaluator](contracts/runtime/evaluate.py)
+- [Production Workload](contracts/runtime/examples/production-workload.json)
+- [Production Policy](contracts/runtime/examples/production-policy.json)
+- [Eligible Decision](contracts/runtime/examples/eligible-decision.json)
+- [Denied Decision](contracts/runtime/examples/denied-decision.json)
+
+### Governance and Evidence
+
+- [Runtime Requirements Traceability](docs/decisions/runtime-traceability.csv)
+- [Runtime Risk Register](docs/decisions/runtime-risk-register.csv)
+- [A06 Evidence Index](evidence/A06.md)
+- [A06 Validation Report](validation/reports/A06-validation.md)
+
+### Static Validation
+
+```bash
+python -m pip install \
+  -r contracts/onboarding/requirements-test.txt
+
+python -m unittest discover \
+  -s contracts/runtime \
+  -p 'test_runtime.py' \
+  -v
+
+python -m pytest validation/tests -v
+```
+
+### Evidence Boundary
+
+A06 includes executable offline policy assessment.
+
+An eligible outcome does not authorize production
+deployment, establish committed capacity or verify
+actual workload isolation.
+
+The implementation phase must establish authenticated
+runtime enforcement and infrastructure placement.
+
+The operations phase must validate reconciliation,
+failure handling, recovery and observed workload health.

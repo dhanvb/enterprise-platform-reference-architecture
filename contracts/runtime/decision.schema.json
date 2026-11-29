@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime Policy Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "evaluationKind",
+    "workloadId",
+    "applicationId",
+    "environment",
+    "releaseId",
+    "artifactDigest",
+    "configurationRevision",
+    "onboardingSha256",
+    "workloadSha256",
+    "policySha256",
+    "promotionSha256",
+    "policyVersion",
+    "outcome",
+    "reasons"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "platform.example.org/runtime/v1"
+    },
+    "kind": {
+      "const": "RuntimeDecision"
+    },
+    "evaluationKind": {
+      "const": "advisory"
+    },
+    "workloadId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "applicationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": ["development", "staging", "production"]
+    },
+    "releaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "configurationRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "onboardingSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "workloadSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "policySha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "promotionSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "enum": ["eligible", "denied"]
+    },
+    "reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "eligible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+risk_id,risk,severity,mitigation,verification_needed,status
+A06-RISK-01,Unauthorized privileged workload,Critical,Independent mandatory runtime admission,Privilege escalation denial test,Open
+A06-RISK-02,Execution as unauthorized root identity,High,Enforce permitted execution profile,Root execution denial test,Open
+A06-RISK-03,Unauthorized host filesystem or namespace access,Critical,Restrict host resource access,Host escape prevention tests,Open
+A06-RISK-04,Workload exceeds declared resource boundaries,High,Bind resources to governed declaration,Resource enforcement and quota tests,Open
+A06-RISK-05,Application artifact changed after promotion,Critical,Verify immutable artifact identity,Artifact binding and runtime verification tests,Open
+A06-RISK-06,Workload placed on unauthorized infrastructure,High,Enforce trusted placement constraints,Scheduler and isolation tests,Open
+A06-RISK-07,Admission controller unavailable,High,Fail closed for mandatory new admissions,Control-plane failure exercise,Open
+A06-RISK-08,Continuous reconciliation propagates incorrect state,High,Govern desired state and verify outcomes,Controlled reconciliation failure exercise,Open
+A06-RISK-09,Unauthorized runtime configuration drift,High,Detect and reconcile permitted deviations,Runtime drift tests,Open
+A06-RISK-10,Workload reported healthy without verification,High,Separate deployment and health verification,Observed state verification tests,Open
+A06-RISK-11,Unauthorized workload identity,Critical,Resolve identities from trusted authority,Identity impersonation denial test,Open
+A06-RISK-12,Advisory decision used as execution authorization,Critical,Independent authenticated deployment authority,Authorization bypass test,Open
+A06-RISK-13,Applicant supplies permissive runtime policy,Critical,Resolve policy from protected registry,Policy substitution denial test,Open
+A06-RISK-14,Supporting containers bypass normalized policy,Critical,Inspect complete effective workload specification,Sidecar and init container policy tests,Open
+A06-RISK-15,Reconciliation removes persistent application data,Critical,Protect stateful lifecycle operations,Data retention and recovery exercise,Open
+A06-RISK-16,Policy exception remains active indefinitely,High,Enforce scoped and expiring exception approvals,Exception expiry and revocation tests,Open

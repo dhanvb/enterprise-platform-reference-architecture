@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime Workload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "workloadId",
+    "applicationId",
+    "teamId",
+    "environment",
+    "onboardingRevision",
+    "onboardingSha256",
+    "releaseId",
+    "artifactDigest",
+    "configurationRevision",
+    "policyVersion",
+    "replicas",
+    "resources",
+    "identity",
+    "placement",
+    "security",
+    "health"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "platform.example.org/runtime/v1"
+    },
+    "kind": {
+      "const": "RuntimeWorkload"
+    },
+    "workloadId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "applicationId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "teamId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "environment": {
+      "enum": ["development", "staging", "production"]
+    },
+    "onboardingRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "onboardingSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "releaseId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "configurationRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "policyVersion": {
+      "$ref": "#/$defs/identifier"
+    },
+    "replicas": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpuRequestMilli",
+        "cpuLimitMilli",
+        "memoryRequestKi",
+        "memoryLimitKi"
+      ],
+      "properties": {
+        "cpuRequestMilli": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cpuLimitMilli": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memoryRequestKi": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memoryLimitKi": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workloadIdentity"],
+      "properties": {
+        "workloadIdentity": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isolationClass"],
+      "properties": {
+        "isolationClass": {
+          "enum": [
+            "shared-standard",
+            "dedicated-pool",
+            "dedicated-environment"
+          ]
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privileged",
+        "runAsNonRoot",
+        "allowPrivilegeEscalation",
+        "hostNetwork",
+        "hostPID",
+        "hostIPC",
+        "hostFilesystemAccess",
+        "readOnlyRootFilesystem"
+      ],
+      "properties": {
+        "privileged": {
+          "type": "boolean"
+        },
+        "runAsNonRoot": {
+          "type": "boolean"
+        },
+        "allowPrivilegeEscalation": {
+          "type": "boolean"
+        },
+        "hostNetwork": {
+          "type": "boolean"
+        },
+        "hostPID": {
+          "type": "boolean"
+        },
+        "hostIPC": {
+          "type": "boolean"
+        },
+        "hostFilesystemAccess": {
+          "type": "boolean"
+        },
+        "readOnlyRootFilesystem": {
+          "type": "boolean"
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readinessConfigured",
+        "readinessPath"
+      ],
+      "properties": {
+        "readinessConfigured": {
+          "type": "boolean"
+        },
+        "readinessPath": {
+          "type": "string",
+          "pattern": "^/"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253,
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    }
+  }
+}
