@@ -1,0 +1,26 @@
+{
+  "apiVersion": "platform.example.org/network/v1",
+  "evaluationKind": "advisory",
+  "inputDigests": {
+    "connectivity": "383eda9028aec023861a6e9fcbea45cbdc94e798f023f683029015500177d75f",
+    "declaration": "04432adedf04b017ce33a7a83416cdbd88d35beb003f4d829c72041a52b658f5",
+    "networkPolicy": "eea12a762c4ea1c4adb8b4bba3e24c5f99f0e33cce2c314477dd19c4f13e32b0",
+    "promotion": "ccd8a1159e0a62d30a63f2453e2934b1cc4c89f91896d36610ad7f5a0de0d98d",
+    "runtimeDecision": "d0fb7c5bbf53e19e262dd234aec82f666d77879ade1c91e476ead8b55e7987d4",
+    "runtimePolicy": "86dfd69beaaceb25855aeeefdec793211f83dd2a537b639f7341a750cf0fd84e",
+    "workload": "8244f6318c9ebed1115b78d7de6e0abdfc4e7ff74737822f170e44cb254685f0"
+  },
+  "kind": "NetworkDecision",
+  "outcome": "denied",
+  "policyVersion": "a07-demo-v1",
+  "reasons": [
+    "FLOW_NOT_ALLOWED"
+  ],
+  "runtimeOutcome": "eligible",
+  "scope": {
+    "applicationId": "orders-api",
+    "environment": "production",
+    "teamId": "commerce-platform",
+    "workloadId": "orders-api-production"
+  }
+}

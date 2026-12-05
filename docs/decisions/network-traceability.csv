@@ -1,0 +1,17 @@
+requirement_id,verification_method,evidence_path,evidence_status
+A07-R01,JSON Schema validation and negative contract tests,contracts/network/connectivity.schema.json;contracts/network/test_network.py,Pending static verification
+A07-R02,Application ownership and environment binding tests,contracts/network/test_network.py,Pending static verification
+A07-R03,Runtime workload and onboarding digest tests,contracts/network/evaluate.py;contracts/network/test_network.py,Pending static verification
+A07-R04,Upstream runtime denial propagation test,contracts/network/test_network.py,Pending static verification
+A07-R05,Exact allowlist matching and unknown flow rejection tests,contracts/network/evaluate.py;contracts/network/test_network.py,Pending static verification
+A07-R06,Exposure and ingress listener consistency tests,contracts/network/test_network.py,Pending static verification
+A07-R07,Unauthorized egress dependency rejection tests,contracts/network/test_network.py,Pending static verification
+A07-R08,Required DNS and ingress declaration tests,contracts/network/test_network.py,Pending static verification
+A07-R09,Cross-team and cross-environment policy scope tests,contracts/network/test_network.py,Pending static verification
+A07-R10,Policy version and document digest tests,contracts/network/evaluate.py;contracts/network/test_network.py,Pending static verification
+A07-R11,Authenticated policy authorization integration tests,docs/adr/ADR-013-network-enforcement-and-verification.md,Future implementation verification
+A07-R12,Positive and negative live traffic enforcement tests,docs/hld/HLD-006-network-platform.md,Future runtime verification
+A07-R13,Certificate validation and workload identity tests,docs/architecture/11-enterprise-network-governance.md,Future runtime verification
+A07-R14,Policy drift detection and connectivity reconciliation tests,docs/adr/ADR-013-network-enforcement-and-verification.md,Future runtime verification
+A07-R15,Audit event attribution and retention verification,docs/hld/HLD-006-network-platform.md,Future operational verification
+A07-R16,Policy change revocation and exception lifecycle tests,docs/architecture/11-enterprise-network-governance.md,Future implementation verification

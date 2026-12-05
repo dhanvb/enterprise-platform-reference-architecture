@@ -1,0 +1,132 @@
+name: A07 Network Governance Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'contracts/**'
+      - 'validation/**'
+      - 'evidence/**'
+      - '.github/workflows/a07-validation.yml'
+      - 'README.md'
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  validate-a07:
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: contracts/onboarding/requirements-test.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install \
+            -r contracts/onboarding/requirements-test.txt
+
+          python --version
+
+      - name: Install Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          dot -V
+
+      - name: A03 onboarding contract regression
+        run: |
+          python -m unittest discover \
+            -s contracts/onboarding \
+            -p test_contract.py \
+            -v
+
+      - name: A04 consumption contract regression
+        run: |
+          python -m unittest discover \
+            -s contracts/consumption \
+            -p test_consumption.py \
+            -v
+
+      - name: A05 delivery contract regression
+        run: |
+          python -m unittest discover \
+            -s contracts/delivery \
+            -p test_delivery.py \
+            -v
+
+      - name: A06 runtime contract regression
+        run: |
+          python -m unittest discover \
+            -s contracts/runtime \
+            -p test_runtime.py \
+            -v
+
+      - name: A07 network contract validation
+        run: |
+          python -m unittest discover \
+            -s contracts/network \
+            -p test_network.py \
+            -v
+
+      - name: A02 through A07 repository validation
+        run: |
+          python -m pytest \
+            validation/tests \
+            -v
+
+      - name: Execute reference network evaluator
+        run: |
+          python contracts/network/evaluate.py \
+            --output /tmp/a07-network-decision.json
+
+      - name: Render Graphviz diagram
+        run: |
+          dot -Tsvg \
+            docs/assets/diagrams/src/08-network-governance.dot \
+            -o /tmp/08-network-governance.svg
+
+          test -s /tmp/08-network-governance.svg
+
+      - name: Verify committed SVG exists
+        run: |
+          test -s \
+            docs/assets/diagrams/svg/08-network-governance.svg
+
+      - name: Check Git patch whitespace
+        shell: bash
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff --check HEAD^ HEAD
+          fi
+
+      - name: Record validation metadata
+        run: |
+          echo "Validated commit: $GITHUB_SHA"
+          echo "Workflow run ID: $GITHUB_RUN_ID"
+          echo "Workflow attempt: $GITHUB_RUN_ATTEMPT"
+          python --version
+          python -m pip show jsonschema pytest
+          dot -V
+          date -u

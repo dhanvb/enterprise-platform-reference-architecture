@@ -37,5 +37,8 @@ ADRs may have one of the following states:
 | [ADR-009](ADR-009-promotion-and-authorization.md) | Separate Promotion Eligibility, Authorization and Deployment | Accepted for reference architecture |
 | [ADR-010](ADR-010-runtime-admission.md) | Independent Runtime Admission and Policy Enforcement | Accepted for reference architecture |
 | [ADR-011](ADR-011-placement-and-reconciliation.md) | Policy-Constrained Placement and Continuous Reconciliation | Accepted for reference architecture |
+| [ADR-012](ADR-012-default-deny-connectivity.md) | Explicit Default-Deny Network Connectivity | Accepted for reference architecture |
+| [ADR-013](ADR-013-network-enforcement-and-verification.md) | Separate Network Intent, Enforcement and Verification | Accepted for reference architecture |
+
 
 Additional ADRs will be introduced as the architecture develops.

@@ -1,0 +1,17 @@
+risk_id,risk,severity,mitigation,verification_needed,status
+A07-RISK-01,Unrestricted east-west communication,Critical,Explicit default-deny ingress and egress,Live cross-workload denial testing,Open
+A07-RISK-02,Unauthorized public application exposure,High,Independent exposure approval and controlled gateways,External reachability and routing tests,Open
+A07-RISK-03,Unauthorized outbound connectivity,High,Explicit dependency allowlists and governed egress,Live unauthorized egress denial tests,Open
+A07-RISK-04,Cross-tenant lateral movement,Critical,Layered tenant isolation and restricted administrative access,Cross-tenant connectivity tests,Open
+A07-RISK-05,Cross-environment connectivity,High,Environment-scoped policies and independent authorization,Development-to-production denial tests,Open
+A07-RISK-06,DNS poisoning or unauthorized resolution,High,Approved resolvers and DNS security controls,Resolver integrity and bypass testing,Open
+A07-RISK-07,DNS-based data exfiltration,High,DNS monitoring and applicable egress restrictions,Controlled exfiltration simulation,Open
+A07-RISK-08,Unencrypted sensitive application traffic,High,Risk-based transport encryption requirements,TLS configuration and handshake verification,Open
+A07-RISK-09,Workload identity impersonation,Critical,Trusted workload identity and endpoint authentication,Identity impersonation denial tests,Open
+A07-RISK-10,Incorrect endpoint catalog mappings,High,Authoritative catalog and controlled endpoint updates,Endpoint resolution integrity tests,Open
+A07-RISK-11,Unauthorized network policy modification,Critical,Least privilege and authenticated policy distribution,Administrative authorization and bypass testing,Open
+A07-RISK-12,Network policy implementation drift,High,Continuous reconciliation and independent verification,Controlled policy drift tests,Open
+A07-RISK-13,Gateway or DNS service failure,High,Failure-domain-aware infrastructure and recovery design,Availability and failover testing,Open
+A07-RISK-14,Policy update disrupts legitimate dependencies,High,Staged verification and controlled rollback,Policy update and dependency recovery tests,Open
+A07-RISK-15,Advisory assessment mistaken for authorization,High,Separate decision contract and authenticated approval boundary,Authorization integration tests,Open
+A07-RISK-16,Untrusted policy accepted as authoritative,Critical,Trusted policy provenance and authenticated distribution,Policy tampering and unauthorized replacement tests,Open

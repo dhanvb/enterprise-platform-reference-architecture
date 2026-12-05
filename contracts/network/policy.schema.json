@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NetworkPolicy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "policyVersion",
+    "scope",
+    "defaultAction",
+    "rules"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "platform.example.org/network/v1"
+    },
+    "kind": {
+      "const": "NetworkPolicy"
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "defaultAction": {
+      "const": "deny"
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["flow", "required"],
+        "properties": {
+          "flow": {
+            "$ref": "#/$defs/flow"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicationId",
+        "teamId",
+        "environment",
+        "workloadId"
+      ],
+      "properties": {
+        "applicationId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "teamId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "workloadId": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "peer",
+        "protocol",
+        "destinationPort"
+      ],
+      "properties": {
+        "direction": {
+          "enum": ["ingress", "egress"]
+        },
+        "peer": {
+          "$ref": "#/$defs/identifier"
+        },
+        "protocol": {
+          "enum": ["TCP", "UDP"]
+        },
+        "destinationPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      }
+    }
+  }
+}

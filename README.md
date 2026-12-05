@@ -388,3 +388,89 @@ runtime enforcement and infrastructure placement.
 
 The operations phase must validate reconciliation,
 failure handling, recovery and observed workload health.
+
+---
+
+## Enterprise Network Connectivity and Traffic Governance
+
+Successful workload execution does not independently
+establish authorized network connectivity.
+
+A07 introduces a technology-neutral architecture for
+governed application ingress, egress, service discovery,
+tenant isolation and network policy verification.
+
+The architecture separates connectivity intent,
+policy assessment, authenticated authorization,
+effective enforcement and runtime verification.
+
+### Architecture Documentation
+
+- [ARC-011: Enterprise Network Governance](docs/architecture/11-enterprise-network-governance.md)
+- [HLD-006: Governed Network Platform](docs/hld/HLD-006-network-platform.md)
+- [LLD-001: Network Policy Evaluator](docs/lld/LLD-001-network-policy-evaluator.md)
+- [ADR-012: Explicit Default-Deny Connectivity](docs/adr/ADR-012-default-deny-connectivity.md)
+- [ADR-013: Independent Network Enforcement and Verification](docs/adr/ADR-013-network-enforcement-and-verification.md)
+
+### Network Architecture
+
+![Network Governance](docs/assets/diagrams/svg/08-network-governance.svg)
+
+[Editable Graphviz source](docs/assets/diagrams/src/08-network-governance.dot)
+
+### Network Contracts
+
+- [Network Contract Documentation](contracts/network/README.md)
+- [Connectivity Schema](contracts/network/connectivity.schema.json)
+- [Network Policy Schema](contracts/network/policy.schema.json)
+- [Advisory Decision Schema](contracts/network/decision.schema.json)
+- [Reference Evaluator](contracts/network/evaluate.py)
+
+### Reference Examples
+
+- [Production Connectivity](contracts/network/examples/production-connectivity.json)
+- [Production Policy](contracts/network/examples/production-policy.json)
+- [Eligible Advisory Decision](contracts/network/examples/eligible-decision.json)
+- [Denied Advisory Decision](contracts/network/examples/denied-decision.json)
+
+### Governance and Evidence
+
+- [Network Requirements Traceability](docs/decisions/network-traceability.csv)
+- [Network Risk Register](docs/decisions/network-risk-register.csv)
+- [A07 Evidence Index](evidence/A07.md)
+- [A07 Validation Report](validation/reports/A07-validation.md)
+
+### Execute Reference Assessment
+
+```bash
+python -m pip install \
+  -r contracts/onboarding/requirements-test.txt
+
+python contracts/network/evaluate.py
+```
+
+### Static Validation
+
+```bash
+python -m unittest discover \
+  -s contracts/network \
+  -p test_network.py \
+  -v
+
+python -m pytest validation/tests -v
+```
+
+### Evidence Boundary
+
+A07 establishes architecture-level network governance
+and selected executable connectivity assessment rules.
+
+The reference evaluator does not implement actual
+network enforcement, trusted endpoint resolution,
+authenticated authorization or transport security.
+
+An eligible connectivity decision is not proof
+of effective network isolation.
+
+Production implementation and operational verification
+remain separate engineering activities.

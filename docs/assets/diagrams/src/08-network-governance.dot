@@ -1,0 +1,208 @@
+digraph NetworkGovernance {
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.3,
+        nodesep=0.45,
+        ranksep=0.65,
+        fontname="Arial",
+        labelloc="t",
+        label="A07 - Enterprise Network Governance"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F1F5F9",
+        color="#64748B",
+        fontname="Arial",
+        fontsize=10,
+        margin="0.18,0.12"
+    ];
+
+    edge [
+        color="#64748B",
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    subgraph cluster_reference {
+
+        label="Offline Reference Assessment";
+        color="#94A3B8";
+        style="rounded";
+
+        onboarding [
+            label="A03\nApplication Declaration"
+        ];
+
+        runtime [
+            label="A06\nRuntime Assessment"
+        ];
+
+        connectivity [
+            label="A07\nConnectivity Contract"
+        ];
+
+        policy [
+            label="Reference\nNetwork Policy"
+        ];
+
+        evaluator [
+            label="Network Policy Evaluator",
+            fillcolor="#DBEAFE",
+            color="#2563EB"
+        ];
+
+        decision [
+            label="Advisory Decision\nEligible or Denied"
+        ];
+
+        {
+            rank=same;
+            onboarding;
+            runtime;
+            connectivity;
+            policy;
+        }
+
+        onboarding -> evaluator;
+        runtime -> evaluator;
+        connectivity -> evaluator;
+        policy -> evaluator;
+
+        evaluator -> decision;
+    }
+
+    subgraph cluster_control {
+
+        label="Future Production Control Plane";
+        style="rounded,dashed";
+        color="#94A3B8";
+
+        authorization [
+            label="Independent Authorization"
+        ];
+
+        catalog [
+            label="Trusted Endpoint Catalog"
+        ];
+
+        translator [
+            label="Network Policy Translator"
+        ];
+
+        verifier [
+            label="Connectivity Verifier"
+        ];
+
+        reconciler [
+            label="Policy Reconciliation"
+        ];
+
+        audit [
+            label="Audit Evidence"
+        ];
+
+        authorization -> translator;
+        catalog -> translator;
+        verifier -> reconciler;
+        reconciler -> translator [
+            style=dashed
+        ];
+
+        authorization -> audit [
+            style=dashed
+        ];
+
+        verifier -> audit [
+            style=dashed
+        ];
+    }
+
+    subgraph cluster_data {
+
+        label="Future Governed Network Data Plane";
+        style="rounded,dashed";
+        color="#94A3B8";
+
+        gateway [
+            label="Internal Gateway"
+        ];
+
+        workload [
+            label="orders-api\nProduction Workload\nDefault-Deny Boundary",
+            fillcolor="#DBEAFE",
+            color="#2563EB"
+        ];
+
+        dns [
+            label="Platform DNS"
+        ];
+
+        inventory [
+            label="Inventory API"
+        ];
+
+        unapproved [
+            label="Unapproved Destination",
+            fillcolor="#FEE2E2",
+            color="#DC2626"
+        ];
+
+        enforcement [
+            label="Network Enforcement Engine"
+        ];
+
+        gateway -> workload [
+            label="TCP 8080",
+            color="#15803D"
+        ];
+
+        workload -> dns [
+            label="UDP/TCP 53",
+            color="#15803D"
+        ];
+
+        workload -> inventory [
+            label="TCP 443",
+            color="#15803D"
+        ];
+
+        workload -> unapproved [
+            label="Denied",
+            color="#DC2626",
+            style=dashed,
+            arrowhead=tee
+        ];
+
+        enforcement -> workload [
+            label="Effective Restrictions",
+            style=dashed
+        ];
+
+        {
+            rank=same;
+            dns;
+            inventory;
+            unapproved;
+        }
+    }
+
+    decision -> authorization [
+        label="Eligible only",
+        style=dashed
+    ];
+
+    translator -> enforcement [
+        label="Authorized Configuration",
+        style=dashed
+    ];
+
+    workload -> verifier [
+        label="Observed Connectivity",
+        style=dashed,
+        constraint=false
+    ];
+}

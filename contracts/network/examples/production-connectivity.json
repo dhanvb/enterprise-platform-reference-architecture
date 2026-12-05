@@ -1,0 +1,40 @@
+{
+  "apiVersion": "platform.example.org/network/v1",
+  "kind": "NetworkConnectivity",
+  "scope": {
+    "applicationId": "orders-api",
+    "teamId": "commerce-platform",
+    "environment": "production",
+    "workloadId": "orders-api-production"
+  },
+  "onboardingSha256": "04432adedf04b017ce33a7a83416cdbd88d35beb003f4d829c72041a52b658f5",
+  "workloadSha256": "8244f6318c9ebed1115b78d7de6e0abdfc4e7ff74737822f170e44cb254685f0",
+  "policyVersion": "a07-demo-v1",
+  "exposure": "internal",
+  "flows": [
+    {
+      "direction": "ingress",
+      "peer": "internal-gateway",
+      "protocol": "TCP",
+      "destinationPort": 8080
+    },
+    {
+      "direction": "egress",
+      "peer": "platform-dns",
+      "protocol": "UDP",
+      "destinationPort": 53
+    },
+    {
+      "direction": "egress",
+      "peer": "platform-dns",
+      "protocol": "TCP",
+      "destinationPort": 53
+    },
+    {
+      "direction": "egress",
+      "peer": "inventory-api",
+      "protocol": "TCP",
+      "destinationPort": 443
+    }
+  ]
+}

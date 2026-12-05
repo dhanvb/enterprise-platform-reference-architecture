@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NetworkDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "evaluationKind",
+    "scope",
+    "policyVersion",
+    "inputDigests",
+    "runtimeOutcome",
+    "outcome",
+    "reasons"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "platform.example.org/network/v1"
+    },
+    "kind": {
+      "const": "NetworkDecision"
+    },
+    "evaluationKind": {
+      "const": "advisory"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicationId",
+        "teamId",
+        "environment",
+        "workloadId"
+      ],
+      "properties": {
+        "applicationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "teamId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "workloadId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputDigests": {
+      "type": "object",
+      "required": [
+        "declaration",
+        "promotion",
+        "workload",
+        "runtimePolicy",
+        "runtimeDecision",
+        "connectivity",
+        "networkPolicy"
+      ],
+      "propertyNames": {
+        "enum": [
+          "declaration",
+          "promotion",
+          "workload",
+          "runtimePolicy",
+          "runtimeDecision",
+          "connectivity",
+          "networkPolicy"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 64,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "runtimeOutcome": {
+      "enum": ["eligible", "denied"]
+    },
+    "outcome": {
+      "enum": ["eligible", "denied"]
+    },
+    "reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "REQUEST_SCOPE_MISMATCH",
+          "POLICY_SCOPE_MISMATCH",
+          "ONBOARDING_DIGEST_MISMATCH",
+          "WORKLOAD_DIGEST_MISMATCH",
+          "POLICY_VERSION_MISMATCH",
+          "EXPOSURE_MISMATCH",
+          "PUBLIC_EXPOSURE_UNSUPPORTED",
+          "INGRESS_LISTENER_MISMATCH",
+          "DUPLICATE_POLICY_FLOW",
+          "FLOW_NOT_ALLOWED",
+          "REQUIRED_FLOW_MISSING",
+          "RUNTIME_NOT_ELIGIBLE"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "eligible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtimeOutcome": {
+            "const": "eligible"
+          },
+          "reasons": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtimeOutcome": {
+            "const": "denied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "denied"
+          },
+          "reasons": {
+            "contains": {
+              "const": "RUNTIME_NOT_ELIGIBLE"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

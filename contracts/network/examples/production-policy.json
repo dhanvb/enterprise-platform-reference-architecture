@@ -1,0 +1,50 @@
+{
+  "apiVersion": "platform.example.org/network/v1",
+  "kind": "NetworkPolicy",
+  "policyVersion": "a07-demo-v1",
+  "scope": {
+    "applicationId": "orders-api",
+    "teamId": "commerce-platform",
+    "environment": "production",
+    "workloadId": "orders-api-production"
+  },
+  "defaultAction": "deny",
+  "rules": [
+    {
+      "flow": {
+        "direction": "ingress",
+        "peer": "internal-gateway",
+        "protocol": "TCP",
+        "destinationPort": 8080
+      },
+      "required": true
+    },
+    {
+      "flow": {
+        "direction": "egress",
+        "peer": "platform-dns",
+        "protocol": "UDP",
+        "destinationPort": 53
+      },
+      "required": true
+    },
+    {
+      "flow": {
+        "direction": "egress",
+        "peer": "platform-dns",
+        "protocol": "TCP",
+        "destinationPort": 53
+      },
+      "required": true
+    },
+    {
+      "flow": {
+        "direction": "egress",
+        "peer": "inventory-api",
+        "protocol": "TCP",
+        "destinationPort": 443
+      },
+      "required": false
+    }
+  ]
+}
