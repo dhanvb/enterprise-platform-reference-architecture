@@ -1,0 +1,6 @@
+{
+  "kind": "ArchitectureReplay/v1",
+  "result": "consistent",
+  "deploymentAuthorized": false,
+  "errors": []
+}

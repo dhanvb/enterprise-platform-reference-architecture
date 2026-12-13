@@ -1,5 +1,12 @@
-
 # Enterprise Platform Reference Architecture
+
+**Architecture series:** A01–A08 complete
+**Current engineering phase:** Implementation preparation
+**Evidence scope:** Architecture and executable static verification
+
+[Architecture Consolidation](docs/architecture/12-architecture-consolidation.md) |
+[Implementation Acceptance](docs/decisions/implementation-acceptance.csv) |
+[Architecture Evidence](evidence/A08.md)
 
 A technology-neutral reference architecture for designing a secure,
 operable and evolvable enterprise platform for microservices workloads.
@@ -474,3 +481,94 @@ of effective network isolation.
 
 Production implementation and operational verification
 remain separate engineering activities.
+
+---
+
+## Architecture Consolidation and Implementation Readiness
+
+A08 concludes the Architecture series.
+
+The milestone consolidates the enterprise platform architecture
+and establishes implementation verification methods for the
+original enterprise requirements.
+
+### Architecture Milestones
+
+| Milestone | Responsibility | Evidence |
+|---|---|---|
+| A01 | Architectural foundations | [Context](docs/architecture/01-context.md) |
+| A02 | Platform capabilities | [Evidence](evidence/A02.md) |
+| A03 | Application onboarding | [Evidence](evidence/A03.md) |
+| A04 | Capacity governance | [Evidence](evidence/A04.md) |
+| A05 | Software delivery | [Evidence](evidence/A05.md) |
+| A06 | Runtime governance | [Evidence](evidence/A06.md) |
+| A07 | Network governance | [Evidence](evidence/A07.md) |
+| A08 | Architecture consolidation | [Evidence](evidence/A08.md) |
+
+### Final Architecture Specifications
+
+- [ARC-012: Architecture Consolidation](docs/architecture/12-architecture-consolidation.md)
+- [HLD-007: Integrated Enterprise Platform](docs/hld/HLD-007-integrated-platform.md)
+- [LLD-002: Architecture Replay](docs/lld/LLD-002-architecture-replay.md)
+- [ADR-014: Evidence-Based Acceptance](docs/adr/ADR-014-evidence-based-acceptance.md)
+- [ADR-015: Independent Production Readiness](docs/adr/ADR-015-independent-production-readiness.md)
+
+### Architecture Replay
+
+![Architecture Replay](docs/assets/diagrams/svg/09-readiness.svg)
+
+[Editable Graphviz Source](docs/assets/diagrams/src/09-readiness.dot)
+
+### Implementation Acceptance
+
+The original enterprise requirements are mapped to
+implementation verification exercises.
+
+- [Original Enterprise Requirements](docs/architecture/05-platform-requirements.md)
+- [Implementation Acceptance Matrix](docs/decisions/implementation-acceptance.csv)
+- [Implementation Risk Register](docs/decisions/implementation-risk-register.csv)
+- [Operational Acceptance Specification](docs/decisions/operational-acceptance.md)
+
+### Executable Reference
+
+- [Architecture Replay Contract](contracts/readiness/README.md)
+- [Replay Report Schema](contracts/readiness/report.schema.json)
+- [Reference Evaluator](contracts/readiness/evaluate.py)
+- [Example Replay Report](contracts/readiness/examples/consistent-report.json)
+
+Execute the architecture replay:
+
+```bash
+python contracts/readiness/evaluate.py
+```
+
+Execute repository validation:
+
+```bash
+python -m pytest validation/tests -v
+```
+
+### Validation Evidence
+
+- [A08 Tests](validation/tests/test_a08.py)
+- [A08 Validation Report](validation/reports/A08-validation.md)
+- [A08 GitHub Actions Workflow](.github/workflows/a08-validation.yml)
+- [A08 Evidence Index](evidence/A08.md)
+
+### Engineering Evidence Boundary
+
+This repository establishes a technology-neutral architecture
+and selected executable reference assessments.
+
+Production authorization, deployed controls, integration
+verification, operational recovery and performance benchmarks
+require implementation-specific evidence.
+
+### Architecture Series Conclusion
+
+The architecture publication series concludes with A08.
+
+Subsequent engineering work will translate the established
+architecture into working platform capabilities, infrastructure
+automation, integration tests, operational exercises and
+measurable implementation evidence.

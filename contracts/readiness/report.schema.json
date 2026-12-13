@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "result",
+    "deploymentAuthorized",
+    "errors"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ArchitectureReplay/v1"
+    },
+    "result": {
+      "enum": [
+        "consistent",
+        "blocked"
+      ]
+    },
+    "deploymentAuthorized": {
+      "const": false
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "result": {
+        "const": "consistent"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "errors": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "errors": {
+        "minItems": 1
+      }
+    }
+  }
+}
