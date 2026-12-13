@@ -1,0 +1,17 @@
+risk_id,domain,risk,impact,likelihood,owner,mitigation,verification,status
+A08-RISK-01,Identity,Unverified application ownership,Critical,Medium,Security,Authoritative identity and ownership records,Unauthorized ownership test,Open
+A08-RISK-02,Capacity,Concurrent resource allocation exceeds capacity,High,High,Platform,Atomic allocation and reconciliation,Concurrent allocation test,Open
+A08-RISK-03,Delivery,Unauthorized artifact reaches runtime,Critical,Medium,Delivery,Artifact verification and controlled promotion,Artifact substitution test,Open
+A08-RISK-04,Runtime,Workload exceeds authorized resource boundaries,High,Medium,Platform,Runtime resource enforcement,Quota and limit exercise,Open
+A08-RISK-05,Network,Unauthorized cross-tenant communication,Critical,Medium,Security,Explicit network enforcement,Independent connectivity tests,Open
+A08-RISK-06,Secrets,Sensitive credentials exposed,Critical,Medium,Security,Restricted secret access and rotation,Access revocation exercise,Open
+A08-RISK-07,Storage,Backup cannot be restored,Critical,Medium,Data,Automated restoration exercises,Checksum and recovery verification,Open
+A08-RISK-08,Observability,Service failure remains undetected,High,Medium,SRE,Health monitoring and alert routing,Controlled dependency failure,Open
+A08-RISK-09,Availability,Shared infrastructure failure causes outage,High,Medium,SRE,Failure domain design and recovery planning,Component interruption exercise,Open
+A08-RISK-10,Maintenance,Upgrade causes service disruption,High,Medium,Platform,Compatibility testing and rollback,Upgrade rehearsal,Open
+A08-RISK-11,Cost,Operating cost exceeds business assumptions,High,Medium,FinOps,Measured resource and cost accounting,Monthly cost comparison,Open
+A08-RISK-12,Operations,Single operator dependency delays recovery,High,High,Operations,Documented runbooks and escalation,Independent operator exercise,Open
+A08-RISK-13,Compliance,Data stored outside approved jurisdiction,Critical,Medium,Governance,Placement and residency controls,Storage and backup location review,Open
+A08-RISK-14,Evidence,Static validation mistaken for production assurance,High,High,Architecture,Explicit evidence classification,Independent evidence review,Open
+A08-RISK-15,Integration,Individually valid components fail together,High,High,Platform,End-to-end integration validation,Complete application lifecycle exercise,Open
+A08-RISK-16,Portability,Technology replacement requires extensive redesign,Medium,Medium,Architecture,Documented interfaces and replacement criteria,Component replacement exercise,Open

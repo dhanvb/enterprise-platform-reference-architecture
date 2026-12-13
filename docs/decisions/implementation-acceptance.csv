@@ -1,0 +1,17 @@
+id,priority,owner,exercise,required_evidence
+REQ-F01,Must,Platform,Exceed tenant quota and attempt cross-team write,Owner mapping and both denials
+REQ-F02,Must,Security,Try production change with lab identity then authorized identity,Denied and approved audit events
+REQ-F03,Must,Delivery,Deploy same release twice,Source build digest and actor match both runs
+REQ-F04,Should,Platform,Change a managed label outside Git,Drift event and reconciliation history
+REQ-F05,Must,SRE,Stop a monitored dependency,Health transition routed alert and retained query
+REQ-N01,Must,SRE,Interrupt one shared service replica,Dependency map and failed request count with duration
+REQ-N02,Must,Platform,Model 100 services across 20 teams,Capacity worksheet including overhead and headroom
+REQ-N03,Must,Data,Restore seeded data into a clean target,Checksum match and measured recovery time and data loss
+REQ-N04,Must,Platform,Rehearse supported upgrade and rollback,Version matrix dependency list and recovery log
+REQ-S01,Must,Security,Rotate a secret and revoke old access,New access succeeds and old access fails with redacted logs
+REQ-S02,Must,Delivery,Substitute an unapproved image digest,Rejection and approved build provenance
+REQ-S03,Must,Security,Probe allowed dependency and forbidden tenant endpoint,Successful control probe and policy denial with flow evidence
+REQ-S04,Must,Security,Trace privileged change from approval to execution,Actor target time request ID and result
+REQ-O01,Must,Operations,Have second operator follow incident guide,Named support owner escalation path and handover record
+REQ-O02,Must,FinOps,Compare two hosting options at same load,Monthly compute storage traffic support and labor calculation
+REQ-O03,Should,Platform,Replace one telemetry destination,Same application contract and documented migration effort

@@ -1,0 +1,189 @@
+name: A08 Architecture Consolidation Validation
+
+on:
+  push:
+    branches:
+      - main
+
+    paths:
+      - 'docs/**'
+      - 'contracts/**'
+      - 'validation/**'
+      - 'evidence/**'
+      - '.github/workflows/a08-validation.yml'
+      - 'README.md'
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  validate-a08:
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: contracts/onboarding/requirements-test.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install \
+            -r contracts/onboarding/requirements-test.txt
+
+          python --version
+
+      - name: Install Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          dot -V
+
+      - name: A03 onboarding regression
+        run: |
+          python -m unittest discover \
+            -s contracts/onboarding \
+            -p test_contract.py \
+            -v
+
+      - name: A04 consumption regression
+        run: |
+          python -m unittest discover \
+            -s contracts/consumption \
+            -p test_consumption.py \
+            -v
+
+      - name: A05 delivery regression
+        run: |
+          python -m unittest discover \
+            -s contracts/delivery \
+            -p test_delivery.py \
+            -v
+
+      - name: A06 runtime regression
+        run: |
+          python -m unittest discover \
+            -s contracts/runtime \
+            -p test_runtime.py \
+            -v
+
+      - name: A07 network regression
+        run: |
+          python -m unittest discover \
+            -s contracts/network \
+            -p test_network.py \
+            -v
+
+      - name: A02 through A08 repository validation
+        run: |
+          python -m pytest \
+            validation/tests \
+            -v
+
+      - name: Execute architecture replay
+        run: |
+          python contracts/readiness/evaluate.py \
+            > /tmp/a08-report.json
+
+          cat /tmp/a08-report.json
+
+      - name: Verify replay report and committed example
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import validate
+
+          base = Path("contracts/readiness")
+
+          schema = json.loads(
+              (base / "report.schema.json").read_text()
+          )
+
+          actual = json.loads(
+              Path("/tmp/a08-report.json").read_text()
+          )
+
+          expected = json.loads(
+              (
+                  base / "examples/consistent-report.json"
+              ).read_text()
+          )
+
+          validate(actual, schema)
+
+          if actual != expected:
+              raise SystemExit("Replay fixture mismatch")
+
+          if actual["result"] != "consistent":
+              raise SystemExit("Architecture replay blocked")
+
+          if actual["deploymentAuthorized"] is not False:
+              raise SystemExit("Unexpected authorization")
+
+          print("Architecture replay verified")
+          PY
+
+      - name: Render architecture diagram
+        run: |
+          dot -Tsvg \
+            docs/assets/diagrams/src/09-readiness.dot \
+            -o /tmp/09-readiness.svg
+
+          test -s /tmp/09-readiness.svg
+
+          test -s \
+            docs/assets/diagrams/svg/09-readiness.svg
+
+      - name: Verify A08 documentation
+        run: |
+          test -s docs/architecture/12-architecture-consolidation.md
+          test -s docs/adr/ADR-014-evidence-based-acceptance.md
+          test -s docs/adr/ADR-015-independent-production-readiness.md
+          test -s docs/hld/HLD-007-integrated-platform.md
+          test -s docs/lld/LLD-002-architecture-replay.md
+          test -s docs/decisions/implementation-acceptance.csv
+          test -s docs/decisions/implementation-risk-register.csv
+          test -s docs/decisions/operational-acceptance.md
+          test -s validation/reports/A08-validation.md
+          test -s evidence/A08.md
+
+      - name: Check Git patch whitespace
+        shell: bash
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff --check HEAD^ HEAD
+          fi
+
+      - name: Record validation metadata
+        run: |
+          echo "Validated commit: $GITHUB_SHA"
+          echo "Workflow run ID: $GITHUB_RUN_ID"
+          echo "Workflow attempt: $GITHUB_RUN_ATTEMPT"
+
+          python --version
+
+          python -m pip show jsonschema pytest
+
+          dot -V
+
+          date -u

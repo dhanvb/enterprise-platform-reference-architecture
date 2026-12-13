@@ -1,0 +1,73 @@
+digraph Readiness {
+  graph [bgcolor="white", pad=0.25, ranksep=0.4];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    fillcolor="#E0F2FE",
+    fontname="Arial"
+  ];
+
+  edge [
+    color="#475569",
+    fontname="Arial"
+  ];
+
+  declaration [
+    label="A03  orders-api declaration"
+  ];
+
+  capacity [
+    label="A04  Capacity"
+  ];
+
+  delivery [
+    label="A05  Promotion"
+  ];
+
+  runtime [
+    label="A06  Runtime"
+  ];
+
+  network [
+    label="A07  Connectivity"
+  ];
+
+  replay [
+    label="A08  Compare decisions and references",
+    fillcolor="#CCFBF1"
+  ];
+
+  stop [
+    label="Investigate mismatch",
+    fillcolor="#FEE2E2"
+  ];
+
+  review [
+    label="Review implementation plan",
+    fillcolor="#FEF3C7"
+  ];
+
+  declaration -> {
+    capacity
+    delivery
+    runtime
+  };
+
+  runtime -> network;
+
+  {
+    capacity
+    delivery
+    runtime
+    network
+  } -> replay;
+
+  replay -> stop [
+    label="blocked"
+  ];
+
+  replay -> review [
+    label="consistent"
+  ];
+}
